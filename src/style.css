@@ -67,17 +67,19 @@
 @media(max-width:800px){.hero-reference .hero-mascot-image{inset:-2% -4%}}
 @media(prefers-reduced-motion:reduce){.hero-starfield,.hero-light-orb,.hero-reference .hero-mascot-image{animation:none}}
 
-/* Imagem de referência como textura de fundo translúcida, não como banner */
-.hero-reference .hero-mascot-image{inset:-12% -12% -12% -12%;z-index:0;opacity:.18;animation:none;mask-image:linear-gradient(90deg,transparent 0%,#000 48%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 48%,#000 85%,transparent 100%)}
-.hero-reference .hero-mascot-image img{width:100%;height:100%;object-fit:cover;object-position:68% center;mix-blend-mode:screen;filter:blur(2px) saturate(1.2)}
-.hero-reference .hero-copy{position:relative;z-index:5}
-.hero-reference .hero-art{isolation:isolate}
-.hero-reference .hero-art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b0f1433,transparent 60%);pointer-events:none}
-@media(max-width:800px){.hero-reference .hero-mascot-image{inset:-5%;opacity:.13}.hero-reference .hero-mascot-image img{object-position:65% center}}
-@media(max-width:500px){.hero-reference .hero-mascot-image{opacity:.11;inset:-8%}.hero-reference .hero-mascot-image img{object-position:64% center;filter:blur(3px)}}
 
-/* Correção do enquadramento: ocultar textos e navegação embutidos na captura */
-.hero-reference .hero-mascot-image{inset:0;overflow:hidden;opacity:.48;mask-image:linear-gradient(90deg,transparent 0%,#000 23%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 23%,#000 82%,transparent 100%);animation:none}
-.hero-reference .hero-mascot-image img{position:absolute;max-width:none;width:1050px;height:auto;left:50%;top:50%;transform:translate(-49%,-48%);object-fit:unset;object-position:initial;clip-path:inset(12% 5% 20% 48%);filter:none;mix-blend-mode:screen}
-@media(max-width:800px){.hero-reference .hero-mascot-image{opacity:.38}.hero-reference .hero-mascot-image img{width:980px;transform:translate(-49%,-48%)}}
-@media(max-width:500px){.hero-reference .hero-mascot-image{opacity:.3}.hero-reference .hero-mascot-image img{width:800px;transform:translate(-48%,-47%);clip-path:inset(13% 5% 20% 48%)}}
+/* Hero: viewport proporcional à região direita da arte original (1648 x 928). */
+.hero-reference{isolation:isolate;min-width:0}
+.hero-reference .hero-mascot-image{inset:auto;left:50%;top:50%;margin-left:-50%;margin-top:0;width:100%;height:auto;aspect-ratio:760/638;translate:0 -50%;overflow:hidden;display:block;z-index:4;opacity:1;animation:none;mask-image:radial-gradient(ellipse 72% 72% at 51% 49%,#000 56%,transparent 100%);}
+.hero-reference .hero-mascot-image img{position:absolute;width:216.8421%;height:145.4545%;max-width:none;left:-107.8947%;top:-15.36%;object-fit:fill;transform:none;clip-path:none;filter:none;mix-blend-mode:normal;}
+.hero-reference:after{inset:0;background:radial-gradient(ellipse at 50% 50%,#009dff30,transparent 65%);border-radius:50%;animation:orb-float 9s ease-in-out infinite}
+.hero-reference:before{content:"";position:absolute;width:84%;aspect-ratio:1;border:1px dashed #37baff50;border-radius:50%;z-index:2;animation:cc-orbit 35s linear infinite;pointer-events:none}
+.hero-reference .orbit-one{width:86%;height:auto;aspect-ratio:1;border-color:#28bfff44;box-shadow:0 0 24px #009dff16}
+.hero-reference .orbit-two{width:100%;height:auto;aspect-ratio:1;border-color:#159bff22}
+.hero-reference:has(.hero-mascot-image) .floating-card{visibility:visible;opacity:1;z-index:6;animation:cc-card 5s ease-in-out infinite}
+.hero-reference .top-card{top:8%;left:-2%}.hero-reference .bottom-card{bottom:7%;right:-2%;animation-delay:-2s!important}
+@keyframes cc-orbit{to{transform:rotate(360deg)}}
+@keyframes cc-card{50%{translate:0 -9px}}
+@media(max-width:800px){.hero-reference{height:auto;aspect-ratio:1.12;max-width:530px;width:100%;margin:20px auto 10px;transform:none!important}}
+@media(max-width:500px){.hero-reference .floating-card{padding:7px 9px;font-size:9px;gap:6px}.hero-reference .floating-card b{font-size:10px}.hero-reference .top-card{left:0}.hero-reference .bottom-card{right:0}}
+@media(prefers-reduced-motion:reduce){.hero-reference:before,.hero-reference:after,.hero-reference .floating-card{animation:none!important}}
